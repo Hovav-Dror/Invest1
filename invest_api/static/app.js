@@ -7324,6 +7324,13 @@ import {
   }
 
   /** Max apartment price by down payment. On "young-safe" (mode "drop") today and after a drop are compared. */
+  function nadlanBudgetHref(price) {
+    const ceiling = Math.floor(price);
+    if (!Number.isSafeInteger(ceiling) || ceiling <= 0 || ceiling > 1e10) return "";
+    const search = encodeURIComponent(JSON.stringify({ price_max: ceiling, months: 12, minimum: 5, areas: [] }));
+    return `https://numbersguys.com/Nadlan1/#budget?search=${search}`;
+  }
+
   function renderAffordabilityChart(payload) {
     const rows = payload.data || [];
     const target = chartTarget();
@@ -7373,6 +7380,7 @@ import {
       ].join("");
     const lost = after ? numericValue(now.equity) - numericValue(after.equity) : 0;
     const cheaper = after ? numericValue(now.max_price) - lost : 0;
+    const budgetHref = dropMode ? "" : nadlanBudgetHref(numericValue(now.max_price));
     const dropNote = !after ? ""
       : numericValue(after.max_price) < cheaper - 20000
         ? `הפסדתם ${money(lost)}. אבל גם דירה זולה ב-${money(lost)}, של ${money(cheaper)}, כבר לא בהישג יד: עכשיו אפשר לקנות רק עד ${money(numericValue(after.max_price))}. ההכנסה והריבית לא השתנו, רק ההון העצמי.`
@@ -7391,6 +7399,7 @@ import {
         <p class="down-ladder-note">${dropMode
           ? dropNote
           : "המשכנתא היא הגבוהה ביותר שאפשר לקבל לפי שתי המגבלות. שיפוץ, מס ועורך דין משולמים מההון העצמי, ולכן מקטינים את החלק שלכם במחיר הדירה."}</p>
+        ${budgetHref ? `<p class="down-ladder-note"><a href="${escapeHtml(budgetHref)}" referrerpolicy="no-referrer">אילו דירות נמכרו עד ${formatShekel(Math.floor(numericValue(now.max_price)))}?</a> עסקאות שדווחו, לא מודעות למכירה.</p>` : ""}
       </section>`;
     const annotations = [
       { x: numericValue(now.equity), y: numericValue(now.max_price), text: `${dropMode ? "לפני הירידה" : "אתם"}: עד ${shortMillions(numericValue(now.max_price))} מיליון`, dx: 14, dy: 18, anchor: "end", color: "#145f59" },
