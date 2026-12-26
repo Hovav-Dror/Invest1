@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 - Blog draft for "כמותית" on the young-couples section in `docs/blog/young-couples`: shorter post text covering the whole section, with one topic per heading (monthly saving, expected expenses and emergency fund, pension fees, insurance, home and down payment, rent vs buy, prepaying, concentration, kids), and six images (notebook page, pension fees, calculator screenshot, home price before and after a loss, down-payment outcomes over time, stock falls vs home prices). `make_charts.py` computes the chart numbers with `invest_core`, except the stock-falls list, and renders the PNGs. `make_wordpress.py` turns `post.md` into HTML for the WordPress classic editor (`post-wordpress.html`) and a local `preview.html`.
+- Young-couples blog post: clearer sentence on monthly saving, neutral wording instead of addressing the reader, and references to the AI post by topic, since it is no longer the previous post.
 
 ## Git history
 
